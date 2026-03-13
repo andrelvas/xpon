@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XPon — Hub Estratégico</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #070d2a;
+  --bg-alt:    #0a1030;
+  --surface:   #0d1545;
+  --surface-2: #111e5a;
+  --border:    rgba(9,29,176,0.35);
+  --border-h:  rgba(9,168,238,0.5);
+  --primary:   #091db0;
+  --cyan:      #09a8ee;
+  --cyan-end:  #1b21a1;
+  --grad:      linear-gradient(135deg,#09a8ee 0%,#1b21a1 100%);
+  --text:      #ffffff;
+  --mid:       #c7d2fe;
+  --muted:     #6b7280;
+  --white:     #ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-weight:400;min-height:100vh;display:flex;flex-direction:column;font-size:15px}
+
+/* ── HEADER ── */
+header{padding:22px 48px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;background:rgba(7,13,42,0.95);backdrop-filter:blur(12px)}
+.header-left{display:flex;align-items:center;gap:16px}
+.logo-mark{width:36px;height:36px}
+.logo-text{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.logo-tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:2px;font-weight:500}
+.header-badge{display:flex;align-items:center;gap:6px;background:rgba(9,168,238,0.1);border:1px solid rgba(9,168,238,0.25);padding:5px 12px;border-radius:100px;font-size:11px;font-weight:600;color:var(--cyan);letter-spacing:.05em}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── MAIN ── */
+main{flex:1;padding:56px 48px;max-width:1100px;margin:0 auto;width:100%}
+
+/* ── HERO ── */
+.hero{margin-bottom:56px}
+.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;font-weight:600}
+.hero h1{font-size:40px;font-weight:800;letter-spacing:-.025em;line-height:1.08;margin-bottom:16px}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:15px;color:var(--mid);max-width:500px;line-height:1.75;font-weight:300}
+
+/* ── SECTION LABEL ── */
+.section-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px;font-weight:600}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px}
+@media(max-width:800px){.grid,.grid-2{grid-template-columns:1fr}}
+
+/* ── CARDS ── */
+.card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:26px;text-decoration:none;color:inherit;transition:all .22s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent,var(--grad));opacity:0;transition:opacity .22s}
+.card:hover{border-color:var(--border-h);transform:translateY(-2px);box-shadow:0 8px 32px rgba(9,168,238,0.12)}
+.card:hover::before{opacity:1}
+
+.card-icon{font-size:26px;margin-bottom:14px;display:block}
+.card-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px;font-weight:600}
+.card-title{font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-.01em}
+.card-desc{color:var(--mid);font-size:13px;line-height:1.7;font-weight:300}
+.card-arrow{position:absolute;bottom:22px;right:22px;font-size:15px;color:var(--muted);transition:all .22s}
+.card:hover .card-arrow{color:var(--cyan);transform:translateX(4px)}
+
+/* Full-width card variant */
+.card-wide{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:start;gap:20px}
+.card-wide .card-arrow{position:static;font-size:20px}
+
+/* Small cards */
+.grid-sm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px}
+@media(max-width:800px){.grid-sm{grid-template-columns:1fr 1fr}}
+.card-sm{display:block;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:20px;text-decoration:none;color:inherit;transition:all .2s}
+.card-sm:hover{border-color:var(--border-h);background:var(--surface-2)}
+.card-sm-icon{font-size:18px;margin-bottom:10px;display:block}
+.card-sm-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.card-sm-desc{color:var(--mid);font-size:12px;line-height:1.65;font-weight:300}
+
+/* ── EIXOS ROW ── */
+.eixos-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px}
+.eixo{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:100px;font-size:12px;font-weight:600;border:1px solid}
+.eixo-colab{background:rgba(9,168,238,0.1);color:#38bdf8;border-color:rgba(9,168,238,0.3)}
+.eixo-ciber{background:rgba(239,68,68,0.1);color:#f87171;border-color:rgba(239,68,68,0.3)}
+.eixo-infra{background:rgba(16,185,129,0.1);color:#34d399;border-color:rgba(16,185,129,0.3)}
+.eixo-serv {background:rgba(168,85,247,0.1);color:#c084fc;border-color:rgba(168,85,247,0.3)}
+
+/* ── DIVIDER ── */
+.divider{background:linear-gradient(90deg,var(--cyan),transparent);opacity:.25;height:1px;margin:0 0 40px}
+
+/* ── FOOTER ── */
+footer{padding:22px 48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.footer-text{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;font-weight:500}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <!-- Logo SVG symbol -->
+    <svg class="logo-mark" viewBox="340 335 580 420" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <defs>
+        <linearGradient id="lg" x1="340" y1="540" x2="910" y2="540" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#09a8ee"/><stop offset="1" stop-color="#1b21a1"/>
+        </linearGradient>
+        <linearGradient id="lg2" x1="340" y1="424" x2="518" y2="424" xlink:href="#lg"/>
+      </defs>
+      <path fill="url(#lg)" d="M380.71,744.87c-10.32,0-20.64-3.94-28.52-11.81-15.75-15.75-15.75-41.28,0-57.03l329.09-329.09c7.56-7.56,17.82-11.81,28.52-11.81s20.95,4.25,28.52,11.81l159.64,159.64c15.75,15.75,15.75,41.28,0,57.03l-168.18,168.18c-7.56,7.56-17.82,11.81-28.52,11.81s-20.95-4.25-28.52-11.81l-84.82-84.82c-15.75-15.75-15.75-41.29,0-57.04,15.75-15.75,41.29-15.75,57.04,0l56.3,56.3,111.15-111.15-102.61-102.61-300.57,300.57c-7.87,7.87-18.2,11.81-28.52,11.81Z"/>
+      <path fill="url(#lg2)" d="M477.95,513.02c-10.32,0-20.64-3.94-28.52-11.81l-97.24-97.24c-15.75-15.75-15.75-41.29,0-57.03,15.75-15.75,41.29-15.75,57.04,0l97.24,97.24c15.75,15.75,15.75,41.29,0,57.03-7.87,7.87-18.2,11.81-28.52,11.81Z"/>
+    </svg>
+    <div>
+      <div class="logo-text">XP<span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">ON</span></div>
+      <div class="logo-tag">Intelligent Collaboration Services</div>
+    </div>
+  </div>
+  <div class="header-badge"><span class="status-dot"></span>Hub Estratégico · 2026</div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Hub Digital — Planejamento Estratégico 2026</div>
+    <h1>Seus painéis,<br><span>num só lugar.</span></h1>
+    <p>Central estratégica da XPon — KPIs, eventos, marketing, gestão comercial e identidade visual em painéis interativos prontos para uso.</p>
+  </div>
+
+  <!-- EIXOS -->
+  <div class="eixos-row">
+    <span class="eixo eixo-colab">🤝 Colaboração</span>
+    <span class="eixo eixo-ciber">🔒 Cibersegurança</span>
+    <span class="eixo eixo-infra">🌐 Infraestrutura e Redes</span>
+    <span class="eixo eixo-serv">⚙️ Serviços</span>
+  </div>
+
+  <!-- PAINÉIS PRINCIPAIS -->
+  <div class="section-label">Painéis principais</div>
+  <div class="grid">
+
+    <a href="xpon_kpis.html" class="card" style="--accent:linear-gradient(135deg,#09a8ee,#1b21a1)">
+      <span class="card-icon">📊</span>
+      <div class="card-label">Performance · 2026</div>
+      <div class="card-title">KPIs & Calendário de Eventos</div>
+      <div class="card-desc">16 eventos mapeados — 12 webinars e 4 presenciais. Gerencie datas, status e metas de cada ação ao vivo.</div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a href="xpon_marketing.html" class="card" style="--accent:linear-gradient(135deg,#a855f7,#7c3aed)">
+      <span class="card-icon">◎</span>
+      <div class="card-label">Planejamento</div>
+      <div class="card-title">Marketing</div>
+      <div class="card-desc">Mídias sociais, orçamento R$30k, mídia paga, newsletter/mailing e arquitetura de campanhas Q1–Q4.</div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a href="xpon_gestao.html" class="card" style="--accent:linear-gradient(135deg,#10b981,#059669)">
+      <span class="card-icon">◫</span>
+      <div class="card-label">Comercial</div>
+      <div class="card-title">Gestão Comercial</div>
+      <div class="card-desc">Fluxo comercial B2B completo, detalhamento por nicho de atuação e modelo MSP de recorrência.</div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a href="xpon_crm.html" class="card" style="--accent:linear-gradient(135deg,#f59e0b,#d97706)">
+      <span class="card-icon">🗂</span>
+      <div class="card-label">Pipeline · Leads</div>
+      <div class="card-title">CRM Kanban</div>
+      <div class="card-desc">Pipeline visual com drag-and-drop, 6 etapas do funil, leads do evento Intelbras pré-carregados e integração Google Sheets.</div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a href="xpon_inteligencia.html" class="card" style="--accent:linear-gradient(135deg,#ec4899,#9333ea)">
+      <span class="card-icon">🧠</span>
+      <div class="card-label">Comercial · Estratégia</div>
+      <div class="card-title">Inteligência Comercial</div>
+      <div class="card-desc">ICPs por segmento, abordagem de vendas, concorrentes, portfólio de produtos por eixo e modelos de resposta a objeções.</div>
+      <span class="card-arrow">→</span>
+    </a>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ESTRATÉGIA & MARCA -->
+  <div class="section-label">Estratégia & Marca</div>
+  <div class="grid" style="margin-bottom:40px">
+
+    <a href="xpon_visao.html" class="card" style="--accent:var(--grad)">
+      <span class="card-icon">⬡</span>
+      <div class="card-label">Empresa</div>
+      <div class="card-title">Visão Geral Estratégica</div>
+      <div class="card-desc">Os 4 eixos, modelo de negócio, jornada do cliente, crescimento horizontal, vertical e por ecossistema.</div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a href="xpon_visao.html#identidade" class="card" style="--accent:linear-gradient(135deg,#f59e0b,#d97706)">
+      <span class="card-icon">◈</span>
+      <div class="card-label">Marca</div>
+      <div class="card-title">Identidade Visual</div>
+      <div class="card-desc">Logos em SVG vetorial para download, paleta oficial #091db0, gradiente e tipografia Space Grotesk.</div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a href="xpon_midias.html" class="card" style="--accent:linear-gradient(135deg,#ec4899,#9333ea)">
+      <span class="card-icon">◉</span>
+      <div class="card-label">Canais</div>
+      <div class="card-title">Mídias Sociais</div>
+      <div class="card-desc">LinkedIn e Instagram com links diretos, pauta editorial, personas ICP e estrutura de conteúdo.</div>
+      <span class="card-arrow">→</span>
+    </a>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FERRAMENTAS -->
+  <div class="section-label">Ferramentas & Recursos</div>
+  <div class="grid-sm">
+
+    <a href="xpon_eventos.html" class="card-sm">
+      <span class="card-sm-icon">📝</span>
+      <div class="card-sm-title">Registro de Eventos</div>
+      <div class="card-sm-desc">Input de participantes, novos contatos e segmentos. Gráfico de correlação por perfil de empresa.</div>
+    </a>
+
+    <a href="xpon_downloads.html" class="card-sm">
+      <span class="card-sm-icon">↓</span>
+      <div class="card-sm-title">Downloads & Recursos</div>
+      <div class="card-sm-desc">Logos SVG, documentos estratégicos e acesso ao repositório oficial de identidade visual.</div>
+    </a>
+
+    <a href="https://www.xpon.com.br" target="_blank" class="card-sm">
+      <span class="card-sm-icon">↗</span>
+      <div class="card-sm-title">Site XPon</div>
+      <div class="card-sm-desc">xpon.com.br — site institucional, blog, cases e contato.</div>
+    </a>
+
+  </div>
+
+</main>
+
+<footer>
+  <span class="footer-text"><span class="status-dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#22c55e;margin-right:6px;animation:pulse 2s infinite;vertical-align:middle"></span>Todos os painéis operacionais</span>
+  <span class="footer-text">XPon · Hub Estratégico · 2026</span>
+</footer>
+
+</body>
+</html>

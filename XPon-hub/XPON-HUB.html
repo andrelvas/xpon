@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XPon — Hub Estratégico</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --primary:     #091db0;
+  --cyan:        #09a8ee;
+  --cyan-end:    #1b21a1;
+  --grad-brand:  linear-gradient(135deg, #09a8ee 0%, #1b21a1 100%);
+  --grad-dark:   linear-gradient(180deg, #070d2a 0%, #0d1240 100%);
+  --black:       #000000;
+  --bg:          #070d2a;
+  --bg-card:     #0d1545;
+  --bg-card2:    #111e5a;
+  --border:      rgba(9,168,238,0.18);
+  --border2:     rgba(9,29,176,0.35);
+  --white:       #ffffff;
+  --gray-300:    #d1d5db;
+  --gray-400:    #9ca3af;
+  --gray-500:    #6b7280;
+  --success:     #10b981;
+  --warning:     #f59e0b;
+  --danger:      #ef4444;
+  --info:        #3b82f6;
+  --sidebar-w:   250px;
+  --radius:      12px;
+  --radius-sm:   8px;
+  --shadow:      0 4px 24px rgba(9,29,176,0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: linear-gradient(180deg, #050b1f 0%, #080f2e 100%);
+  border-right: 1px solid var(--border2);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--border2);
+  cursor: pointer;
+}
+.sidebar-logo svg { width: 100%; height: auto; display: block; }
+
+.sidebar-section-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  padding: 20px 20px 8px;
+}
+
+#sidebar nav { flex: 1; padding-bottom: 20px; }
+
+#sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  color: var(--gray-400);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+#sidebar nav a:hover {
+  color: var(--white);
+  background: rgba(9,168,238,0.08);
+  border-left-color: var(--cyan);
+}
+#sidebar nav a.active {
+  color: var(--white);
+  background: rgba(9,29,176,0.3);
+  border-left-color: var(--cyan);
+}
+#sidebar nav a .nav-icon { font-size: 15px; width: 18px; text-align: center; }
+
+.sidebar-sub { padding-left: 12px; }
+.sidebar-sub a { font-size: 12px; padding: 7px 20px 7px 16px; }
+
+/* ── MAIN ── */
+#main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+}
+
+.page { display: none; padding: 40px; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ── HEADER ── */
+.page-header {
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border2);
+}
+.page-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+}
+.page-header p { color: var(--gray-400); font-size: 14px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--cyan);
+  margin-bottom: 16px;
+}
+
+/* ── GRID ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+
+/* ── STAT CARD ── */
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-label { font-size: 11px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px; }
+.stat-value { font-size: 28px; font-weight: 700; color: var(--white); }
+.stat-sub { font-size: 12px; color: var(--gray-500); }
+.stat-accent { color: var(--cyan); }
+
+/* ── BADGE / STATUS ── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-blue { background: rgba(9,29,176,0.35); color: #7eb3ff; border: 1px solid rgba(9,29,176,0.5); }
+.badge-cyan { background: rgba(9,168,238,0.2); color: var(--cyan); border: 1px solid rgba(9,168,238,0.4); }
+.badge-green { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+.badge-yellow { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+.badge-red { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.badge-gray { background: rgba(107,114,128,0.2); color: #9ca3af; border: 1px solid rgba(107,114,128,0.3); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; border: none; text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: var(--grad-brand); color: var(--white);
+}
+.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--gray-300);
+}
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+
+/* ── TABLE ── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; padding: 10px 14px;
+  color: var(--gray-400); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px;
+  border-bottom: 1px solid var(--border2);
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(9,29,176,0.15);
+  vertical-align: middle;
+}
+tr:hover td { background: rgba(9,168,238,0.04); }
+
+/* ── FORM ── */
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 12px; color: var(--gray-400); margin-bottom: 6px; font-weight: 500; }
+.form-input, .form-select {
+  width: 100%;
+  background: rgba(9,29,176,0.15);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--white);
+  font-family: inherit; font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-input:focus, .form-select:focus { border-color: var(--cyan); }
+.form-select option { background: #0d1545; }
+
+/* ── DIVIDER ── */
+.divider { border: none; border-top: 1px solid var(--border2); margin: 28px 0; }
+
+/* ── TAG ── */
+.tag {
+  display: inline-block;
+  padding: 4px 10px; border-radius: 6px;
+  font-size: 11px; font-weight: 600;
+  background: rgba(9,168,238,0.12);
+  color: var(--cyan);
+  margin: 2px;
+}
+
+/* ── TABS (sub-pages) ── */
+.sub-tabs {
+  display: flex; gap: 4px;
+  border-bottom: 1px solid var(--border2);
+  margin-bottom: 28px; overflow-x: auto;
+}
+.sub-tab {
+  padding: 10px 18px;
+  font-size: 13px; font-weight: 500;
+  color: var(--gray-400);
+  cursor: pointer; border: none; background: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s; white-space: nowrap;
+  font-family: inherit;
+}
+.sub-tab:hover { color: var(--white); }
+.sub-tab.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+.sub-content { display: none; }
+.sub-content.active { display: block; }
+
+/* ── CHART WRAP ── */
+.chart-wrap { position: relative; width: 100%; }
+.chart-wrap canvas { max-width: 100%; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ── EIXO PILL ── */
+.eixo-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 100px;
+  font-size: 12px; font-weight: 600;
+}
+.eixo-colab { background: rgba(9,168,238,0.15); color: #38bdf8; border: 1px solid rgba(9,168,238,0.3); }
+.eixo-ciber { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.eixo-infra { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+.eixo-serv  { background: rgba(168,85,247,0.15); color: #c084fc; border: 1px solid rgba(168,85,247,0.3); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  #sidebar { width: 60px; }
+  #sidebar nav a span:not(.nav-icon) { display: none; }
+  .sidebar-logo, .sidebar-section-label { display: none; }
+  #main { margin-left: 60px; }
+  .page { padding: 20px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+<aside id="sidebar">
+  <div class="sidebar-logo" onclick="showPage('visao-geral',this)">
+    <!-- Logo XPon inline SVG (symbol only) -->
+    <svg viewBox="340 335 580 420" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="height:54px;width:auto;display:block;margin:auto">
+      <defs>
+        <linearGradient id="lg-sb" x1="340" y1="540" x2="910" y2="540" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#09a8ee"/>
+          <stop offset="1" stop-color="#1b21a1"/>
+        </linearGradient>
+        <linearGradient id="lg-sb2" x1="340" y1="424" x2="518" y2="424" xlink:href="#lg-sb"/>
+      </defs>
+      <path fill="url(#lg-sb)" d="M380.71,744.87c-10.32,0-20.64-3.94-28.52-11.81-15.75-15.75-15.75-41.28,0-57.03l329.09-329.09c7.56-7.56,17.82-11.81,28.52-11.81s20.95,4.25,28.52,11.81l159.64,159.64c15.75,15.75,15.75,41.28,0,57.03l-168.18,168.18c-7.56,7.56-17.82,11.81-28.52,11.81s-20.95-4.25-28.52-11.81l-84.82-84.82c-15.75-15.75-15.75-41.29,0-57.04,15.75-15.75,41.29-15.75,57.04,0l56.3,56.3,111.15-111.15-102.61-102.61-300.57,300.57c-7.87,7.87-18.2,11.81-28.52,11.81Z"/>
+      <path fill="url(#lg-sb2)" d="M477.95,513.02c-10.32,0-20.64-3.94-28.52-11.81l-97.24-97.24c-15.75-15.75-15.75-41.29,0-57.03,15.75-15.75,41.29-15.75,57.04,0l97.24,97.24c15.75,15.75,15.75,41.29,0,57.03-7.87,7.87-18.2,11.81-28.52,11.81Z"/>
+    </svg>
+  </div>
+
+  <nav>
+    <div class="sidebar-section-label">Estratégia</div>
+    <a onclick="showPage('visao-geral',this)" class="active">
+      <span class="nav-icon">⬡</span><span>Visão Geral</span>
+    </a>
+    <a onclick="showPage('identidade',this)">
+      <span class="nav-icon">◈</span><span>Identidade Visual</span>
+    </a>
+
+    <div class="sidebar-section-label">Marketing</div>
+    <a onclick="showPage('marketing',this)">
+      <span class="nav-icon">◎</span><span>Marketing</span>
+    </a>
+    <a onclick="showPage('midias',this)">
+      <span class="nav-icon">◉</span><span>Mídias Sociais</span>
+    </a>
+
+    <div class="sidebar-section-label">Comercial</div>
+    <a onclick="showPage('kpis',this)">
+      <span class="nav-icon">▣</span><span>KPIs & Eventos</span>
+    </a>
+    <a onclick="showPage('evento-input',this)">
+      <span class="nav-icon">◧</span><span>Registro de Eventos</span>
+    </a>
+    <a onclick="showPage('gestao',this)">
+      <span class="nav-icon">◫</span><span>Gestão Comercial</span>
+    </a>
+
+    <div class="sidebar-section-label">Recursos</div>
+    <a onclick="showPage('downloads',this)">
+      <span class="nav-icon">↓</span><span>Downloads</span>
+    </a>
+  </nav>
+</aside>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main id="main">
+
+  <!-- ── VISÃO GERAL ── -->
+  <div id="page-visao-geral" class="page active">
+    <div class="page-header">
+      <h1>Visão Geral Estratégica</h1>
+      <p>XPON — Integradora estratégica de tecnologia B2B</p>
+    </div>
+    <div id="content-visao-geral"></div>
+  </div>
+
+  <!-- ── IDENTIDADE VISUAL ── -->
+  <div id="page-identidade" class="page">
+    <div class="page-header">
+      <h1>Identidade Visual</h1>
+      <p>Marca, logos, cores e tipografia oficial</p>
+    </div>
+    <div id="content-identidade"></div>
+  </div>
+
+  <!-- ── MARKETING ── -->
+  <div id="page-marketing" class="page">
+    <div class="page-header">
+      <h1>Marketing</h1>
+      <p>Planejamento estratégico por eixo de atuação</p>
+    </div>
+    <div id="content-marketing"></div>
+  </div>
+
+  <!-- ── MÍDIAS SOCIAIS ── -->
+  <div id="page-midias" class="page">
+    <div class="page-header">
+      <h1>Mídias Sociais</h1>
+      <p>Canais, pauta editorial e conteúdo estratégico</p>
+    </div>
+    <div id="content-midias"></div>
+  </div>
+
+  <!-- ── KPIs & EVENTOS ── -->
+  <div id="page-kpis" class="page">
+    <div class="page-header">
+      <h1>KPIs & Calendário de Eventos 2026</h1>
+      <p>Metas, métricas e agenda estratégica</p>
+    </div>
+    <div id="content-kpis"></div>
+  </div>
+
+  <!-- ── REGISTRO DE EVENTOS ── -->
+  <div id="page-evento-input" class="page">
+    <div class="page-header">
+      <h1>Registro de Eventos</h1>
+      <p>Input de dados e análise de participantes</p>
+    </div>
+    <div id="content-evento-input"></div>
+  </div>
+
+  <!-- ── GESTÃO COMERCIAL ── -->
+  <div id="page-gestao" class="page">
+    <div class="page-header">
+      <h1>Gestão Comercial</h1>
+      <p>Fluxo comercial B2B e detalhamento por nicho</p>
+    </div>
+    <div id="content-gestao"></div>
+  </div>
+
+  <!-- ── DOWNLOADS ── -->
+  <div id="page-downloads" class="page">
+    <div class="page-header">
+      <h1>Downloads & Recursos</h1>
+      <p>Materiais, logos e documentos estratégicos</p>
+    </div>
+    <div id="content-downloads"></div>
+  </div>
+
+</main>
+
+<script>
+// ── NAVIGATION ──
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#sidebar nav a').forEach(a => a.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ── SUB-TABS ──
+function showSubTab(tabId, btnEl, groupClass) {
+  const group = btnEl.closest('.' + groupClass);
+  group.querySelectorAll('.sub-content').forEach(c => c.classList.remove('active'));
+  group.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+  const content = group.querySelector('#' + tabId);
+  if (content) content.classList.add('active');
+  btnEl.classList.add('active');
+}
+
+// ── CHART REGISTRY ──
+const chartInstances = {};
+function destroyChart(id) {
+  if (chartInstances[id]) { chartInstances[id].destroy(); delete chartInstances[id]; }
+}
+
+// ── BUILD CONTENT ON LOAD ──
+window.addEventListener('DOMContentLoaded', () => {
+  buildVisaoGeral();
+  buildIdentidade();
+  buildMarketing();
+  buildMidias();
+  buildKPIs();
+  buildEventoInput();
+  buildGestao();
+  buildDownloads();
+});
+</script>
+
+<!-- ═══ SECTION SCRIPTS (loaded sequentially) ═══ -->
+<script id="s-visao">
+// ── VISÃO GERAL ──
+function buildVisaoGeral() {
+  document.getElementById('content-visao-geral').innerHTML = `
+  <div class="grid-4" style="margin-bottom:24px">
+    <div class="stat-card">
+      <span class="stat-label">Eixos Estratégicos</span>
+      <span class="stat-value stat-accent">4</span>
+      <span class="stat-sub">Colaboração · Ciber · Infra · Serviços</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Contatos na Base</span>
+      <span class="stat-value">1.658</span>
+      <span class="stat-sub">2020 — Jun 2025</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Eventos 2026</span>
+      <span class="stat-value">16</span>
+      <span class="stat-sub">12 webinars + 4 presenciais</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Budget Marketing</span>
+      <span class="stat-value">R$30k</span>
+      <span class="stat-sub">Mídia paga anual</span>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-title">Identidade Estratégica</div>
+      <p style="color:var(--gray-300);font-size:14px;line-height:1.7;margin-bottom:16px">
+        A <strong style="color:var(--white)">XPON</strong> é uma integradora estratégica de tecnologia B2B — não uma vendedora de produto.
+        Atua como parceira de transformação digital de médio e longo prazo, com abordagem consultiva e técnica profunda.
+      </p>
+      <p style="color:var(--gray-400);font-size:13px;line-height:1.6">
+        Missão: integrar tecnologia de forma estratégica para empresas que precisam crescer com segurança, eficiência e previsibilidade.
+        A XPON é o elo entre o problema de negócio e a solução técnica ideal — curada, implementada e expandida ao longo do tempo.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">Jornada do Cliente</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        ${['Diagnóstico','Curadoria','Projeto','Implementação','Expansão'].map((s,i)=>`
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--grad-brand);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">${i+1}</div>
+          <div>
+            <div style="font-size:14px;font-weight:600">${s}</div>
+            ${i<4?'<div style="height:1px;background:var(--border2);margin-top:10px"></div>':''}
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Os 4 Eixos Estratégicos</div>
+    <div class="grid-4">
+      <div style="padding:16px;background:rgba(9,168,238,0.07);border-radius:10px;border:1px solid rgba(9,168,238,0.2)">
+        <div style="font-size:20px;margin-bottom:8px">🤝</div>
+        <div style="font-weight:700;margin-bottom:6px">Colaboração</div>
+        <div style="font-size:12px;color:var(--gray-400);line-height:1.5">Microsoft 365, Google Workspace, comunicação unificada, produtividade digital</div>
+        <div style="margin-top:10px"><span class="eixo-pill eixo-colab">Parceiro: Zoom · Logitech · HP</span></div>
+      </div>
+      <div style="padding:16px;background:rgba(239,68,68,0.07);border-radius:10px;border:1px solid rgba(239,68,68,0.2)">
+        <div style="font-size:20px;margin-bottom:8px">🔒</div>
+        <div style="font-weight:700;margin-bottom:6px">Cibersegurança</div>
+        <div style="font-size:12px;color:var(--gray-400);line-height:1.5">Proteção, compliance, LGPD, SOC, firewall, endpoints, resposta a incidentes</div>
+        <div style="margin-top:10px"><span class="eixo-pill eixo-ciber">Parceiro: Fortinet · Kaspersky</span></div>
+      </div>
+      <div style="padding:16px;background:rgba(16,185,129,0.07);border-radius:10px;border:1px solid rgba(16,185,129,0.2)">
+        <div style="font-size:20px;margin-bottom:8px">🌐</div>
+        <div style="font-weight:700;margin-bottom:6px">Infraestrutura e Redes</div>
+        <div style="font-size:12px;color:var(--gray-400);line-height:1.5">Cloud, data center, SD-WAN, links, Wi-Fi corporativo, storage, virtualização</div>
+        <div style="margin-top:10px"><span class="eixo-pill eixo-infra">Parceiro: Cisco · Intelbras · HP</span></div>
+      </div>
+      <div style="padding:16px;background:rgba(168,85,247,0.07);border-radius:10px;border:1px solid rgba(168,85,247,0.2)">
+        <div style="font-size:20px;margin-bottom:8px">⚙️</div>
+        <div style="font-weight:700;margin-bottom:6px">Serviços</div>
+        <div style="font-size:12px;color:var(--gray-400);line-height:1.5">MSP, suporte gerenciado, monitoramento, gestão de ativos, automação e IA</div>
+        <div style="margin-top:10px"><span class="eixo-pill eixo-serv">Recorrência · MSP · SLA</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Modelo de Negócio</div>
+      ${[['Projetos','Entregas únicas de alto valor','#09a8ee'],['Recorrência','MSP, suporte contínuo, licenciamento','#10b981'],['Eventos','Geração de demanda + autoridade','#f59e0b'],['Parcerias','Co-selling, fabricantes, distribuidores','#a855f7']].map(([t,d,c])=>`
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:14px">
+        <div style="width:3px;height:36px;background:${c};border-radius:2px;flex-shrink:0;margin-top:2px"></div>
+        <div><div style="font-size:13px;font-weight:600">${t}</div><div style="font-size:12px;color:var(--gray-400);margin-top:2px">${d}</div></div>
+      </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="card-title">Crescimento 3D</div>
+      ${[['Horizontal','Novos clientes via eventos, LinkedIn, prospecção','→'],['Vertical','Expansão na conta — cross-sell entre eixos','↑'],['Ecossistema','Parcerias, co-selling, certificações','◎']].map(([t,d,ic])=>`
+      <div style="display:flex;gap:12px;margin-bottom:16px;align-items:flex-start">
+        <div style="font-size:22px;color:var(--cyan);width:28px;text-align:center">${ic}</div>
+        <div><div style="font-size:13px;font-weight:600">${t}</div><div style="font-size:12px;color:var(--gray-400);margin-top:2px">${d}</div></div>
+      </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="card-title">Funil de Marketing</div>
+      ${[['Topo','Educação — conteúdo técnico, LinkedIn','100%','var(--cyan)'],['Meio','Cases, Eventos, Autoridade','65%','var(--primary)'],['Fundo','Diagnóstico → Proposta Consultiva','30%','#7c3aed']].map(([t,d,w,c])=>`
+      <div style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:12px;font-weight:600">${t}</span>
+          <span style="font-size:11px;color:var(--gray-400)">${d}</span>
+        </div>
+        <div style="height:6px;background:rgba(255,255,255,0.07);border-radius:3px">
+          <div style="height:100%;width:${w};background:${c};border-radius:3px"></div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+  `;
+}
+</script>
+
+<script id="s-identidade">
+// ── IDENTIDADE VISUAL ──
+function buildIdentidade() {
+  // SVG strings embedded
+  const logo01 = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080"><defs><style>.l1a{fill:url(#lg1a)}.l1b{fill:url(#lg1b)}.l1c{fill:#091db0}.l1d{font-family:'Space Grotesk',sans-serif;font-size:39.25px;fill:#091db0}.l1e{font-family:'Disket Mono',monospace;font-size:320.28px;font-weight:700;fill:#091db0}</style><linearGradient id="lg1a" x1="340.38" y1="540" x2="909.77" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#09a8ee"/><stop offset="1" stop-color="#1b21a1"/></linearGradient><linearGradient id="lg1b" x1="340.38" y1="424.08" x2="518.28" y2="424.08" xlink:href="#lg1a"/></defs><text class="l1d" transform="translate(955.8 708.76)">Intelligent collaboration services</text><text class="l1e" transform="translate(932.78 658.71)">XP</text><path class="l1a" d="M380.71,744.87c-10.32,0-20.64-3.94-28.52-11.81-15.75-15.75-15.75-41.28,0-57.03l329.09-329.09c7.56-7.56,17.82-11.81,28.52-11.81s20.95,4.25,28.52,11.81l159.64,159.64c15.75,15.75,15.75,41.28,0,57.03l-168.18,168.18c-7.56,7.56-17.82,11.81-28.52,11.81s-20.95-4.25-28.52-11.81l-84.82-84.82c-15.75-15.75-15.75-41.29,0-57.04,15.75-15.75,41.29-15.75,57.04,0l56.3,56.3,111.15-111.15-102.61-102.61-300.57,300.57c-7.87,7.87-18.2,11.81-28.52,11.81Z"/><path class="l1b" d="M477.95,513.02c-10.32,0-20.64-3.94-28.52-11.81l-97.24-97.24c-15.75-15.75-15.75-41.29,0-57.03,15.75-15.75,41.29-15.75,57.04,0l97.24,97.24c15.75,15.75,15.75,41.29,0,57.03-7.87,7.87-18.2,11.81-28.52,11.81Z"/><path class="l1c" d="M1556.04,553.21c0-.96.34-1.79,1.04-2.48.69-.69,1.52-1.04,2.48-1.04h15.05c.96,0,1.79.35,2.48,1.04.69.7,1.04,1.52,1.04,2.48v102.81c0,.96-.35,1.79-1.04,2.48-.7.69-1.52,1.04-2.48,1.04h-15.05c-.96,0-1.79-.35-2.48-1.04-.7-.69-1.04-1.52-1.04-2.48v-37.47l-43.88-39.39v76.87c0,.96-.35,1.79-1.04,2.48-.7.69-1.52,1.04-2.48,1.04h-14.89c-.96,0-1.79-.35-2.48-1.04s-1.04-1.52-1.04-2.48v-102.81c0-.96.35-1.79,1.04-2.48.69-.69,1.52-1.04,2.48-1.04h14.89c.96,0,2.03.24,3.2.72,1.17.48,2.13,1.04,2.88,1.68l41.32,36.99v-35.87Z"/><path class="l1c" d="M1464.28,567.14c-1.5-3.42-3.52-6.41-6.08-8.97-2.56-2.56-5.55-4.59-8.97-6.08-3.42-1.49-7.1-2.24-11.05-2.24h-1.21v21.94h1.21c1.81,0,3.34.59,4.56,1.76,1.23,1.18,1.84,2.67,1.84,4.48v53.33c0,1.82-.61,3.31-1.84,4.48-1.23,1.18-2.75,1.76-4.56,1.76h-31.23c-1.82,0-3.34-.59-4.56-1.76-1.23-1.17-1.84-2.67-1.84-4.48v-53.33c0-1.82.61-3.31,1.84-4.48,1.23-1.17,2.75-1.76,4.56-1.76h1.45v-21.94h-1.45c-3.95,0-7.63.75-11.05,2.24-3.42,1.5-6.41,3.52-8.97,6.08s-4.59,5.55-6.08,8.97c-1.5,3.42-2.24,7.05-2.24,10.89v53.33c0,3.84.75,7.47,2.24,10.89,1.49,3.42,3.52,6.41,6.08,8.97s5.55,4.59,8.97,6.08c3.42,1.5,7.1,2.24,11.05,2.24h31.23c3.95,0,7.63-.75,11.05-2.24,3.42-1.49,6.4-3.52,8.97-6.08,2.56-2.56,4.59-5.55,6.08-8.97,1.49-3.41,2.24-7.05,2.24-10.89v-53.33c0-3.84-.75-7.47-2.24-10.89Z"/><rect class="l1c" x="1411.87" y="539.43" width="21.38" height="43.18" rx="1.98" ry="1.98"/></svg>`;
+
+  const logo03 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><style>.l3a,.l3b,.l3c{fill:#fff}.l3b{font-family:'Space Grotesk',sans-serif;font-size:78.05px}.l3c{font-family:'Disket Mono',monospace;font-size:320.28px;font-weight:700}</style></defs><text class="l3b" transform="translate(339.78 797.5)">Intelligent collaboration services</text><text class="l3c" transform="translate(932.18 584.7)">XP</text><path class="l3a" d="M380.11,670.86c-10.32,0-20.64-3.94-28.52-11.81-15.75-15.75-15.75-41.28,0-57.03l329.09-329.09c7.56-7.56,17.82-11.81,28.52-11.81s20.95,4.25,28.52,11.81l159.64,159.64c15.75,15.75,15.75,41.28,0,57.03l-168.18,168.18c-7.56,7.56-17.82,11.81-28.52,11.81s-20.95-4.25-28.52-11.81l-84.82-84.82c-15.75-15.75-15.75-41.29,0-57.04,15.75-15.75,41.29-15.75,57.04,0l56.3,56.3,111.15-111.15-102.61-102.61-300.57,300.57c-7.87,7.87-18.2,11.81-28.52,11.81Z"/><path class="l3a" d="M477.35,439.01c-10.32,0-20.64-3.94-28.52-11.81l-97.24-97.24c-15.75-15.75-15.75-41.29,0-57.03,15.75-15.75,41.29-15.75,57.04,0l97.24,97.24c15.75,15.75,15.75,41.29,0,57.03-7.87,7.87-18.2,11.81-28.52,11.81Z"/><path class="l3a" d="M1555.43,479.2c0-.96.34-1.79,1.04-2.48.69-.69,1.52-1.04,2.48-1.04h15.05c.96,0,1.79.35,2.48,1.04.69.7,1.04,1.52,1.04,2.48v102.81c0,.96-.35,1.79-1.04,2.48-.7.69-1.52,1.04-2.48,1.04h-15.05c-.96,0-1.79-.35-2.48-1.04-.7-.69-1.04-1.52-1.04-2.48v-37.47l-43.88-39.39v76.87c0,.96-.35,1.79-1.04,2.48-.7.69-1.52,1.04-2.48,1.04h-14.89c-.96,0-1.79-.35-2.48-1.04s-1.04-1.52-1.04-2.48v-102.81c0-.96.35-1.79,1.04-2.48.69-.69,1.52-1.04,2.48-1.04h14.89c.96,0,2.03.24,3.2.72,1.17.48,2.13,1.04,2.88,1.68l41.32,36.99v-35.87Z"/><path class="l3a" d="M1463.67,493.13c-1.5-3.42-3.52-6.41-6.08-8.97-2.56-2.56-5.55-4.59-8.97-6.08-3.42-1.49-7.1-2.24-11.05-2.24h-1.21v21.94h1.21c1.81,0,3.34.59,4.56,1.76,1.23,1.18,1.84,2.67,1.84,4.48v53.33c0,1.82-.61,3.31-1.84,4.48-1.23,1.18-2.75,1.76-4.56,1.76h-31.23c-1.82,0-3.34-.59-4.56-1.76-1.23-1.17-1.84-2.67-1.84-4.48v-53.33c0-1.82.61-3.31,1.84-4.48,1.23-1.17,2.75-1.76,4.56-1.76h1.45v-21.94h-1.45c-3.95,0-7.63.75-11.05,2.24-3.42,1.5-6.41,3.52-8.97,6.08s-4.59,5.55-6.08,8.97c-1.5,3.42-2.24,7.05-2.24,10.89v53.33c0,3.84.75,7.47,2.24,10.89,1.49,3.42,3.52,6.41,6.08,8.97s5.55,4.59,8.97,6.08c3.42,1.5,7.1,2.24,11.05,2.24h31.23c3.95,0,7.63-.75,11.05-2.24,3.42-1.49,6.4-3.52,8.97-6.08,2.56-2.56,4.59-5.55,6.08-8.97,1.49-3.41,2.24-7.05,2.24-10.89v-53.33c0-3.84-.75-7.47-2.24-10.89Z"/><rect class="l3a" x="1411.27" y="465.42" width="21.38" height="43.18" rx="1.98" ry="1.98"/></svg>`;
+
+  function svgToBlob(svgStr, fname) {
+    const blob = new Blob([svgStr], {type:'image/svg+xml'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = fname; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  }
+  window._logo01 = logo01; window._logo03 = logo03;
+  window.downloadLogo = function(which) {
+    if (which === '01') svgToBlob(logo01, 'xpon-logo-01-azul.svg');
+    else if (which === '03') svgToBlob(logo03, 'xpon-logo-03-branco.svg');
+  };
+
+  document.getElementById('content-identidade').innerHTML = `
+  <!-- LOGOS -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Logos Oficiais</div>
+    <div class="grid-2" style="gap:24px">
+      <div>
+        <div style="background:#f5f5f5;border-radius:10px;padding:24px;margin-bottom:12px;cursor:pointer" onclick="downloadLogo('01')" title="Clique para baixar SVG">
+          <div style="width:100%;height:auto">${logo01.replace('viewBox="0 0 1920 1080"','viewBox="340 400 1280 380"')}</div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-size:13px;font-weight:600">Logo Principal — Azul</div>
+            <div style="font-size:11px;color:var(--gray-400)">Fundo claro · SVG vetorial</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="downloadLogo('01')">↓ SVG</button>
+        </div>
+      </div>
+      <div>
+        <div style="background:linear-gradient(135deg,#091db0 0%,#070d2a 100%);border-radius:10px;padding:24px;margin-bottom:12px;cursor:pointer" onclick="downloadLogo('03')" title="Clique para baixar SVG">
+          <div style="width:100%;height:auto">${logo03.replace('viewBox="0 0 1920 1080"','viewBox="340 326 1280 380"')}</div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-size:13px;font-weight:600">Logo Branco</div>
+            <div style="font-size:11px;color:var(--gray-400)">Fundo escuro/azul · SVG vetorial</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="downloadLogo('03')">↓ SVG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORES -->
+  <div class="grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-title">Paleta de Cores</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        ${[
+          ['Azul Primário','#091db0','Principal da marca — textos, elementos sólidos'],
+          ['Cyan Gradiente','#09a8ee','Início do gradiente — energia, tecnologia'],
+          ['Azul Gradiente','#1b21a1','Fim do gradiente — profundidade, autoridade'],
+          ['Fundo Escuro','#070d2a','Background principal'],
+          ['Branco','#ffffff','Textos sobre fundo escuro, logos invertidos'],
+        ].map(([n,h,d])=>`
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:8px;background:${h};border:1px solid rgba(255,255,255,0.1);flex-shrink:0"></div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:600">${n}</div>
+            <div style="font-size:11px;color:var(--gray-400)">${d}</div>
+          </div>
+          <code style="font-size:12px;color:var(--cyan);background:rgba(9,168,238,0.1);padding:3px 8px;border-radius:4px">${h}</code>
+        </div>`).join('')}
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#09a8ee,#1b21a1);border:1px solid rgba(255,255,255,0.1);flex-shrink:0"></div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:600">Gradiente da Marca</div>
+            <div style="font-size:11px;color:var(--gray-400)">Aplicação em ícones, botões e destaques</div>
+          </div>
+          <code style="font-size:12px;color:var(--cyan);background:rgba(9,168,238,0.1);padding:3px 8px;border-radius:4px">#09a8ee→#1b21a1</code>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Tipografia</div>
+      <div style="margin-bottom:24px">
+        <div style="font-size:11px;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Fonte Principal</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:var(--white)">Space Grotesk</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:var(--gray-300);margin-top:4px">Intelligent collaboration services</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          ${[300,400,500,600,700].map(w=>`<span style="font-family:'Space Grotesk',sans-serif;font-weight:${w};font-size:13px;background:rgba(9,168,238,0.1);padding:4px 10px;border-radius:6px">${w}</span>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Fonte Display / Logo</div>
+        <div style="font-family:monospace;font-size:36px;font-weight:700;background:var(--grad-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">XP ON</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-top:6px">Disket Mono Bold — aplicada exclusivamente no logotipo</div>
+      </div>
+      <hr class="divider">
+      <div class="card-title" style="margin-bottom:12px">Uso da Marca</div>
+      ${[['✓','Usar sobre fundos brancos ou azul escuro'],['✓','Manter área de respiro ao redor do logo'],['✗','Não distorcer ou alterar proporções'],['✗','Não usar outras cores além das oficiais']].map(([ic,t])=>`
+      <div style="display:flex;gap:8px;margin-bottom:8px;font-size:13px">
+        <span style="color:${ic==='✓'?'#34d399':'#f87171'};font-weight:700">${ic}</span>
+        <span style="color:var(--gray-300)">${t}</span>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <div class="card-title">Kit de Identidade Visual Completo</div>
+    <p style="color:var(--gray-400);font-size:13px;margin-bottom:16px">Acesse todos os arquivos oficiais no repositório da marca</p>
+    <a href="https://www.xpon.com.br/xpon-identidade-visual" target="_blank" class="btn btn-primary">
+      ↗ xpon.com.br/xpon-identidade-visual
+    </a>
+  </div>
+  `;
+}
+</script>
+
+<script id="s-kpis">
+// ── KPIs & EVENTOS ──
+const EVENTOS_2026 = [
+  {mes:'Janeiro',  data:'2026-01-15', tipo:'webinar',    tema:'Kickoff Comercial',                       parceiro:'Interno',                     status:'executado',  inscritos:0,  ao_vivo:0},
+  {mes:'Fevereiro',data:'2026-02-12', tipo:'webinar',    tema:'Segurança e Infraestrutura',               parceiro:'Intelbras',                   status:'executado',  inscritos:72, ao_vivo:38},
+  {mes:'Março',    data:'2026-03-19', tipo:'webinar',    tema:'Cibersegurança Corporativa',               parceiro:'Kaspersky',                   status:'confirmado', inscritos:65, ao_vivo:0},
+  {mes:'Março',    data:'2026-03-26', tipo:'presencial', tema:'Jantar Colaboração & IA',                  parceiro:'Zoom',                        status:'planejado',  inscritos:18, ao_vivo:0},
+  {mes:'Abril',    data:'2026-04-16', tipo:'webinar',    tema:'Infraestrutura de Redes',                  parceiro:'Cisco',                       status:'planejado',  inscritos:0,  ao_vivo:0},
+  {mes:'Maio',     data:'2026-05-14', tipo:'webinar',    tema:'Cloud & Data Center',                      parceiro:'TrustedData + HP',            status:'planejado',  inscritos:0,  ao_vivo:0},
+  {mes:'Junho',    data:'2026-06-11', tipo:'webinar',    tema:'Salas Inteligentes',                       parceiro:'HP|Poly',                     status:'planejado',  inscritos:0,  ao_vivo:0},
+  {mes:'Junho',    data:'2026-06-25', tipo:'presencial', tema:'Jantar Ambientes Conectados',              parceiro:'Intelbras',                   status:'planejado',  inscritos:0,  ao_vivo:0},
+  {mes:'Julho',    data:'2026-07-09', tipo:'webinar',    tema:'Experiência Híbrida',                      parceiro:'Zoom',                        status:'planejado',  inscritos:0,  ao_vivo:0},
+  {mes:'Agosto',   data:'2026-08-06', tipo:'webinar',    tema:'Equipamentos UX Salas',                    parceiro:'Logitech',                    status:'planejado',  inscritos:0,  ao_vivo:0},
+  {mes:'Agosto',   data:'2026-08-20', tipo:'presencial', tema:'Encontro Intelligent Collaboration',       parceiro:'Zoom + Logitech',             status:'planejado',  inscritos:0,  ao_vivo:0},
+  {mes:'Setembro', data:'2026-09-10', tipo:'webinar',    tema:'ROI Ambientes Colaborativos',              parceiro:'XPon + Cliente',              status:'planejado',  inscritos:0,  ao_vivo:0},
+  {mes:'Outubro',  data:'2026-10-08', tipo:'webinar',    tema:'Integração & Tendências 2027',             parceiro:'Multimarcas',                 status:'planejado',  inscritos:0,  ao_vivo:0},
+  {mes:'Novembro', data:'2026-11-05', tipo:'webinar',    tema:'Retrospectiva Técnica',                    parceiro:'Todos os parceiros',          status:'planejado',  inscritos:0,  ao_vivo:0},
+  {mes:'Novembro', data:'2026-11-19', tipo:'presencial', tema:'XPon Forward 2026',                        parceiro:'Todos os parceiros',          status:'planejado',  inscritos:0,  ao_vivo:0},
+  {mes:'Dezembro', data:'2026-12-10', tipo:'webinar',    tema:'Casebook XPon — Encerramento',             parceiro:'Digital / Todos',             status:'planejado',  inscritos:0,  ao_vivo:0},
+];
+
+const STATUS_ORDER = ['planejado','em execução','confirmado','executado'];
+const STATUS_COLORS = {
+  'planejado':   ['badge-gray','⬜'],
+  'em execução': ['badge-yellow','🔄'],
+  'confirmado':  ['badge-cyan','✅'],
+  'executado':   ['badge-green','✔'],
+};
+
+function buildKPIs() {
+  const el = document.getElementById('content-kpis');
+  el.innerHTML = `
+  <!-- KPI CARDS -->
+  <div class="grid-4" style="margin-bottom:28px">
+    <div class="stat-card">
+      <span class="stat-label">Meta Webinar — Inscritos</span>
+      <span class="stat-value stat-accent">≥60</span>
+      <span class="stat-sub">≥40% ao vivo · ≥10 MQLs</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Meta Jantar — Presença</span>
+      <span class="stat-value stat-accent">≥80%</span>
+      <span class="stat-sub">12–20 convidados · NPS ≥85</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">CPL Meta</span>
+      <span class="stat-value">≤R$80</span>
+      <span class="stat-sub">Custo por lead qualificado</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">ROAS Meta</span>
+      <span class="stat-value">≥3:1</span>
+      <span class="stat-sub">CTR ≥2,5% · CPC ≤R$3</span>
+    </div>
+  </div>
+
+  <!-- CALENDÁRIO 2026 -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Calendário de Eventos 2026</div>
+    <div class="table-wrap">
+      <table id="tabela-eventos">
+        <thead>
+          <tr>
+            <th>Mês</th>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th>Tema</th>
+            <th>Parceiro</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-eventos"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LINHA DO TEMPO VISUAL -->
+  <div class="card">
+    <div class="card-title">Linha do Tempo 2026</div>
+    <div id="timeline-eventos" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:8px"></div>
+  </div>
+  `;
+  renderEventTable();
+  renderTimeline();
+}
+
+function renderEventTable() {
+  const tbody = document.getElementById('tbody-eventos');
+  if (!tbody) return;
+  tbody.innerHTML = EVENTOS_2026.map((ev, i) => {
+    const [cls, ic] = STATUS_COLORS[ev.status] || ['badge-gray','⬜'];
+    const tipo = ev.tipo === 'presencial'
+      ? '<span class="badge badge-cyan">Presencial</span>'
+      : '<span class="badge badge-blue">Webinar</span>';
+    return `<tr>
+      <td style="font-weight:600">${ev.mes}</td>
+      <td><input type="date" value="${ev.data}" style="background:transparent;border:1px solid var(--border2);border-radius:6px;color:var(--white);padding:4px 8px;font-size:12px;font-family:inherit" onchange="EVENTOS_2026[${i}].data=this.value;renderTimeline()"></td>
+      <td>${tipo}</td>
+      <td style="max-width:200px;font-size:13px">${ev.tema}</td>
+      <td style="font-size:12px;color:var(--gray-400)">${ev.parceiro}</td>
+      <td><span class="badge ${cls}" id="status-badge-${i}">${ic} ${ev.status}</span></td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="cycleStatus(${i})" title="Avançar status">→</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function cycleStatus(i) {
+  const cur = STATUS_ORDER.indexOf(EVENTOS_2026[i].status);
+  EVENTOS_2026[i].status = STATUS_ORDER[(cur + 1) % STATUS_ORDER.length];
+  const [cls, ic] = STATUS_COLORS[EVENTOS_2026[i].status];
+  const badge = document.getElementById('status-badge-' + i);
+  if (badge) { badge.className = 'badge ' + cls; badge.textContent = ic + ' ' + EVENTOS_2026[i].status; }
+  renderTimeline();
+}
+
+function renderTimeline() {
+  const el = document.getElementById('timeline-eventos');
+  if (!el) return;
+  const meses = [...new Set(EVENTOS_2026.map(e=>e.mes))];
+  el.innerHTML = meses.map(m => {
+    const evs = EVENTOS_2026.filter(e=>e.mes===m);
+    return `<div style="min-width:120px;flex:1">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray-400);margin-bottom:6px">${m.substring(0,3)}</div>
+      ${evs.map(ev=>{
+        const [cls] = STATUS_COLORS[ev.status];
+        const bg = ev.tipo==='presencial'?'rgba(9,168,238,0.2)':'rgba(9,29,176,0.25)';
+        return `<div style="background:${bg};border-radius:6px;padding:6px 8px;margin-bottom:4px;border-left:3px solid ${ev.tipo==='presencial'?'var(--cyan)':'var(--primary)'}">
+          <div style="font-size:10px;font-weight:600;margin-bottom:2px">${ev.tipo==='presencial'?'🍽':'📡'} ${ev.tema.substring(0,30)}${ev.tema.length>30?'…':''}</div>
+          <span class="badge ${cls}" style="font-size:9px;padding:1px 6px">${ev.status}</span>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+}
+</script>
+
+<script id="s-evento-input">
+// ── REGISTRO DE EVENTOS ──
+const registros = [];
+let corrChart = null;
+
+function buildEventoInput() {
+  document.getElementById('content-evento-input').innerHTML = `
+  <div class="grid-2" style="gap:24px">
+    <div class="card">
+      <div class="card-title">Registrar Participação em Evento</div>
+      <div class="form-group">
+        <label class="form-label">Evento</label>
+        <select class="form-select" id="inp-evento">
+          ${EVENTOS_2026.map((e,i)=>`<option value="${i}">${e.mes} — ${e.tema}</option>`).join('')}
+        </select>
+      </div>
+      <div class="grid-2" style="gap:12px">
+        <div class="form-group">
+          <label class="form-label">Total de Participantes</label>
+          <input class="form-input" type="number" id="inp-total" placeholder="0" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Novos Contatos</label>
+          <input class="form-input" type="number" id="inp-novos" placeholder="0" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Empresa / Organização</label>
+        <input class="form-input" type="text" id="inp-empresa" placeholder="Nome da empresa">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Perfil / Segmento</label>
+        <select class="form-select" id="inp-perfil">
+          <option value="">Selecione...</option>
+          <option>Indústria</option>
+          <option>Varejo</option>
+          <option>Saúde</option>
+          <option>Educação</option>
+          <option>Financeiro</option>
+          <option>Tecnologia</option>
+          <option>Governo</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cargo dos Participantes</label>
+        <select class="form-select" id="inp-cargo">
+          <option value="">Selecione...</option>
+          <option>C-Level / Diretoria</option>
+          <option>Gerência / Coordenação</option>
+          <option>TI / Infraestrutura</option>
+          <option>Segurança / Compliance</option>
+          <option>Operações</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="addRegistro()">+ Registrar</button>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-title">Correlação: Participantes × Segmento</div>
+        <div class="chart-wrap" style="height:220px">
+          <canvas id="chart-corr"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Registros Recentes</div>
+        <div id="lista-registros" style="font-size:13px;color:var(--gray-400)">Nenhum registro ainda.</div>
+      </div>
+    </div>
+  </div>
+  `;
+  initCorrChart();
+}
+
+function initCorrChart() {
+  destroyChart('corr');
+  const ctx = document.getElementById('chart-corr');
+  if (!ctx) return;
+  corrChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Indústria','Varejo','Saúde','Educação','Financeiro','Tecnologia','Governo','Outros'],
+      datasets: [
+        { label: 'Total Participantes', data: [0,0,0,0,0,0,0,0], backgroundColor: 'rgba(9,168,238,0.5)', borderColor: '#09a8ee', borderWidth: 1 },
+        { label: 'Novos Contatos', data: [0,0,0,0,0,0,0,0], backgroundColor: 'rgba(16,185,129,0.5)', borderColor: '#10b981', borderWidth: 1 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#9ca3af', font: { size: 11 } } } },
+      scales: {
+        x: { ticks: { color: '#9ca3af', font: { size: 10 } }, grid: { color: 'rgba(9,29,176,0.2)' } },
+        y: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(9,29,176,0.2)' }, beginAtZero: true }
+      }
+    }
+  });
+  chartInstances['corr'] = corrChart;
+}
+
+function addRegistro() {
+  const evIdx = document.getElementById('inp-evento').value;
+  const total = parseInt(document.getElementById('inp-total').value) || 0;
+  const novos = parseInt(document.getElementById('inp-novos').value) || 0;
+  const empresa = document.getElementById('inp-empresa').value.trim();
+  const perfil = document.getElementById('inp-perfil').value;
+  const cargo = document.getElementById('inp-cargo').value;
+  if (!perfil) { alert('Selecione o perfil/segmento.'); return; }
+  registros.push({ ev: EVENTOS_2026[evIdx].tema, total, novos, empresa, perfil, cargo });
+  updateCorrChart();
+  renderRegistros();
+  document.getElementById('inp-total').value = '';
+  document.getElementById('inp-novos').value = '';
+  document.getElementById('inp-empresa').value = '';
+}
+
+function updateCorrChart() {
+  const segs = ['Indústria','Varejo','Saúde','Educação','Financeiro','Tecnologia','Governo','Outros'];
+  const totais = segs.map(s => registros.filter(r=>r.perfil===s).reduce((a,r)=>a+r.total,0));
+  const novos = segs.map(s => registros.filter(r=>r.perfil===s).reduce((a,r)=>a+r.novos,0));
+  if (corrChart) { corrChart.data.datasets[0].data = totais; corrChart.data.datasets[1].data = novos; corrChart.update(); }
+}
+
+function renderRegistros() {
+  const el = document.getElementById('lista-registros');
+  if (!registros.length) { el.textContent = 'Nenhum registro ainda.'; return; }
+  el.innerHTML = registros.slice(-5).reverse().map(r=>`
+    <div style="padding:10px 0;border-bottom:1px solid var(--border2)">
+      <div style="font-weight:600;color:var(--white)">${r.ev}</div>
+      <div style="color:var(--gray-400);font-size:12px">${r.empresa||'—'} · ${r.perfil} · ${r.cargo||'—'}</div>
+      <div style="font-size:12px;margin-top:2px">
+        <span style="color:var(--cyan)">👥 ${r.total} participantes</span>
+        <span style="color:#34d399;margin-left:12px">★ ${r.novos} novos contatos</span>
+      </div>
+    </div>`).join('');
+}
+</script>
+
+<script id="s-marketing">
+// ── MARKETING ──
+function buildMarketing() {
+  document.getElementById('content-marketing').innerHTML = `
+  <div class="sub-tabs" id="mkt-tabs">
+    <button class="sub-tab active" onclick="showSubTab('mkt-midias',this,'marketing-wrap')">Mídias Sociais</button>
+    <button class="sub-tab" onclick="showSubTab('mkt-orcamento',this,'marketing-wrap')">Orçamento & Brindes</button>
+    <button class="sub-tab" onclick="showSubTab('mkt-eventos-plan',this,'marketing-wrap')">Eventos</button>
+    <button class="sub-tab" onclick="showSubTab('mkt-newsletter',this,'marketing-wrap')">Newsletter / Mailing</button>
+    <button class="sub-tab" onclick="showSubTab('mkt-midia-paga',this,'marketing-wrap')">Mídia Paga</button>
+  </div>
+  <div class="marketing-wrap">
+    <div id="mkt-midias" class="sub-content active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">LinkedIn (Prioritário)</div>
+          <div style="font-size:13px;color:var(--gray-300);line-height:1.7;margin-bottom:16px">
+            Canal principal de autoridade e geração de demanda B2B. Conteúdo técnico profundo, cases e thought leadership.
+          </div>
+          <div style="margin-bottom:12px"><span class="tag">Educação técnica</span><span class="tag">Cases</span><span class="tag">Tendências</span><span class="tag">Bastidores</span><span class="tag">Parcerias</span></div>
+          <div class="card-title" style="margin-top:16px">Estrutura de Post</div>
+          ${['Contexto','Problema','XPON (solução)','Prova / Case','CTA'].map((s,i)=>`
+          <div style="display:flex;gap:10px;margin-bottom:8px">
+            <div style="background:var(--grad-brand);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">${i+1}</div>
+            <div style="font-size:13px;padding-top:2px">${s}</div>
+          </div>`).join('')}
+        </div>
+        <div class="card">
+          <div class="card-title">Linhas Editoriais</div>
+          ${[['Educação','Conteúdo técnico que resolve dores reais do ICP','var(--cyan)'],['Eventos','Antes, durante e pós-evento — geração de prova','#f59e0b'],['Bastidores','Cultura, time, processos — humanização da marca','#a855f7'],['Parcerias','Validação via fabricantes e distribuidores','#10b981'],['Tendências','Inovação, IA, mercado tech B2B','#3b82f6']].map(([t,d,c])=>`
+          <div style="display:flex;gap:12px;margin-bottom:14px">
+            <div style="width:4px;border-radius:2px;background:${c};flex-shrink:0"></div>
+            <div><div style="font-size:13px;font-weight:600">${t}</div><div style="font-size:12px;color:var(--gray-400);margin-top:2px">${d}</div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div id="mkt-orcamento" class="sub-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Budget de Mídia Paga 2026</div>
+          <div style="margin-bottom:20px">
+            ${[['LinkedIn Ads','R$ 1.000/mês','R$ 12.000/ano','var(--cyan)'],['Google Ads','R$ 900/mês','R$ 10.800/ano','#4285f4'],['Meta Ads','R$ 600/mês','R$ 7.200/ano','#1877f2']].map(([c,m,a,cor])=>`
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border2)">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div style="width:10px;height:10px;border-radius:50%;background:${cor}"></div>
+                <span style="font-weight:600">${c}</span>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:14px;font-weight:700;color:var(--white)">${m}</div>
+                <div style="font-size:11px;color:var(--gray-400)">${a}</div>
+              </div>
+            </div>`).join('')}
+            <div style="display:flex;justify-content:space-between;padding:12px 0;font-weight:700">
+              <span style="color:var(--cyan)">Total Anual</span>
+              <span style="font-size:18px">R$ 30.000</span>
+            </div>
+          </div>
+          <div class="chart-wrap" style="height:180px"><canvas id="chart-budget"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">KPIs de Mídia Paga</div>
+          ${[['CTR','≥ 2,5%','Taxa de clique nas campanhas','var(--cyan)'],['CPC','≤ R$ 3,00','Custo por clique','#10b981'],['CPL','≤ R$ 80','Custo por lead qualificado','#f59e0b'],['Leads/mês','≥ 10','Volume mínimo de leads gerados','#a855f7'],['ROAS','≥ 3:1','Retorno sobre investimento em ads','var(--cyan)']].map(([m,v,d,c])=>`
+          <div style="padding:12px 0;border-bottom:1px solid var(--border2)">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <span style="font-weight:600;font-size:13px">${m}</span>
+              <span style="font-size:18px;font-weight:700;color:${c}">${v}</span>
+            </div>
+            <div style="font-size:12px;color:var(--gray-400)">${d}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div id="mkt-eventos-plan" class="sub-content">
+      <div class="card">
+        <div class="card-title">Estrutura de Evento XPon</div>
+        <div style="display:flex;gap:0;flex-wrap:wrap;margin-bottom:24px">
+          ${['ICP → Lista','Landing Page','E-mails (3)','LinkedIn','Evento','Follow-up 24h','Qualificação','Proposta'].map((s,i,arr)=>`
+          <div style="display:flex;align-items:center">
+            <div style="background:var(--bg-card2);border:1px solid var(--border);padding:10px 14px;border-radius:8px;font-size:12px;font-weight:600;text-align:center">${s}</div>
+            ${i<arr.length-1?'<div style="color:var(--cyan);font-size:16px;margin:0 4px">›</div>':''}
+          </div>`).join('')}
+        </div>
+        <div class="grid-3">
+          <div style="background:rgba(9,168,238,0.07);border-radius:10px;padding:16px;border:1px solid rgba(9,168,238,0.2)">
+            <div style="font-weight:700;margin-bottom:8px">📡 Webinar</div>
+            <div style="font-size:12px;color:var(--gray-300);line-height:1.6">≥60 inscritos<br>≥40% presença ao vivo<br>≥10 MQLs por evento<br>Follow-up em 24h</div>
+          </div>
+          <div style="background:rgba(9,168,238,0.07);border-radius:10px;padding:16px;border:1px solid rgba(9,168,238,0.2)">
+            <div style="font-weight:700;margin-bottom:8px">🍽 Jantar Presencial</div>
+            <div style="font-size:12px;color:var(--gray-300);line-height:1.6">12–20 convidados VIP<br>≥80% comparecimento<br>NPS ≥85<br>Ambiente curado</div>
+          </div>
+          <div style="background:rgba(9,168,238,0.07);border-radius:10px;padding:16px;border:1px solid rgba(9,168,238,0.2)">
+            <div style="font-weight:700;margin-bottom:8px">📈 ROI Mínimo</div>
+            <div style="font-size:12px;color:var(--gray-300);line-height:1.6">3x investimento<br>Pipeline gerado<br>Reuniões agendadas<br>Propostas enviadas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="mkt-newsletter" class="sub-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Newsletter / Mailing</div>
+          <div style="font-size:13px;color:var(--gray-300);line-height:1.7;margin-bottom:16px">
+            Base de 1.658 contatos qualificados (2020–Jun 2025). Segmentação por eixo de interesse e estágio no funil.
+          </div>
+          ${[['Frequência','Quinzenal (recomendada)'],['Tom','Técnico e estratégico, sem jargão'],['Foco','Educação → Casos → Convite'],['Segmentação','Eixo + Cargo + Engajamento']].map(([k,v])=>`
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border2);font-size:13px">
+            <span style="color:var(--gray-400)">${k}</span><span style="font-weight:500">${v}</span>
+          </div>`).join('')}
+        </div>
+        <div class="card">
+          <div class="card-title">Estrutura do Email</div>
+          ${[['Assunto','Direto, técnico — CTR ≥ 22%'],['Header','Tema/Eixo + Data relevante'],['Corpo','Problema → Contexto → XPon → CTA'],['CTA Principal','Evento, demo, diagnóstico'],['Footer','Parceiros + Unsubscribe']].map(([k,v])=>`
+          <div style="padding:10px 0;border-bottom:1px solid var(--border2)">
+            <div style="font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:1px">${k}</div>
+            <div style="font-size:13px;margin-top:3px">${v}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div id="mkt-midia-paga" class="sub-content">
+      <div class="card">
+        <div class="card-title">Arquitetura de Campanhas 2026</div>
+        <div class="grid-4">
+          ${[['Q1','Jan–Mar','Kickoff + Segurança','Fortinet, Kaspersky'],['Q2','Abr–Jun','Infra & Colaboração','Cisco, HP, Zoom'],['Q3','Jul–Set','Experiência Híbrida','Logitech, Zoom'],['Q4','Out–Dez','Tendências & Forward','Multimarcas']].map(([q,p,t,parc])=>`
+          <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:16px">
+            <div style="font-size:22px;font-weight:700;color:var(--cyan);margin-bottom:4px">${q}</div>
+            <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px">${p}</div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:4px">${t}</div>
+            <div style="font-size:11px;color:var(--gray-400)">${parc}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+  `;
+  // Budget donut
+  setTimeout(() => {
+    const ctx = document.getElementById('chart-budget');
+    if (!ctx) return;
+    destroyChart('budget');
+    chartInstances['budget'] = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['LinkedIn Ads','Google Ads','Meta Ads'],
+        datasets: [{ data: [12000,10800,7200], backgroundColor: ['#09a8ee','#4285f4','#1877f2'], borderWidth: 0 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { color: '#9ca3af', font: { size: 11 }, padding: 12 } } }
+      }
+    });
+  }, 100);
+}
+</script>
+
+<script id="s-midias">
+// ── MÍDIAS SOCIAIS ──
+function buildMidias() {
+  document.getElementById('content-midias').innerHTML = `
+  <!-- CANAL LINKS -->
+  <div class="grid-2" style="margin-bottom:24px">
+    <a href="https://www.linkedin.com/company/xpon" target="_blank" class="card" style="text-decoration:none;display:flex;align-items:center;gap:20px;cursor:pointer;transition:border-color 0.2s" onmouseover="this.style.borderColor='#0a66c2'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="width:56px;height:56px;border-radius:12px;background:#0a66c2;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div>
+        <div style="font-size:16px;font-weight:700;color:var(--white)">LinkedIn</div>
+        <div style="font-size:13px;color:#0a66c2;margin-top:2px">linkedin.com/company/xpon</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-top:4px">Canal prioritário · B2B · Autoridade técnica</div>
+      </div>
+      <div style="margin-left:auto;color:var(--gray-400)">↗</div>
+    </a>
+    <a href="https://www.instagram.com/xponcollaboration" target="_blank" class="card" style="text-decoration:none;display:flex;align-items:center;gap:20px;cursor:pointer;transition:border-color 0.2s" onmouseover="this.style.borderColor='#e1306c'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </div>
+      <div>
+        <div style="font-size:16px;font-weight:700;color:var(--white)">Instagram</div>
+        <div style="font-size:13px;color:#e1306c;margin-top:2px">@xponcollaboration</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-top:4px">Institucional · Bastidores · Eventos</div>
+      </div>
+      <div style="margin-left:auto;color:var(--gray-400)">↗</div>
+    </a>
+  </div>
+
+  <!-- PAUTA EDITORIAL -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Pauta Editorial — Linhas de Conteúdo</div>
+    <div class="grid-3" style="gap:16px">
+      ${[
+        ['Educação Técnica','Conteúdo que resolve dores reais do ICP. Profundo, não superficial.','var(--cyan)','📚','Semanal'],
+        ['Eventos & Webinars','Antes, durante e pós-evento. Convite, registro ao vivo, follow-up.','#f59e0b','📡','Por evento'],
+        ['Cases & Resultados','Prova social. Clientes reais, métricas reais, transformações reais.','#10b981','📊','Quinzenal'],
+        ['Bastidores','Time, processos, cultura. Humanizar sem perder autoridade técnica.','#a855f7','🎬','Mensal'],
+        ['Parcerias','Certificações, co-marketing com fabricantes, lançamentos.','#3b82f6','🤝','Por evento'],
+        ['Tendências','IA, cibersegurança, futuro do trabalho. Opinião qualificada.','#ef4444','🔭','Quinzenal'],
+      ].map(([t,d,c,ic,freq])=>`
+      <div style="background:var(--bg-card2);border-radius:10px;padding:16px;border-left:3px solid ${c}">
+        <div style="font-size:20px;margin-bottom:8px">${ic}</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px">${t}</div>
+        <div style="font-size:12px;color:var(--gray-400);line-height:1.5;margin-bottom:10px">${d}</div>
+        <span class="badge badge-gray">${freq}</span>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- PERSONAS -->
+  <div class="card">
+    <div class="card-title">Personas / ICP</div>
+    <div class="grid-3">
+      ${[
+        ['CTO / Diretor de TI','Empresas 100–500 funcionários','Segurança, eficiência, parceiros confiáveis','Responsabilidade de decisão técnica e orçamento'],
+        ['Gerente de Infraestrutura','Indústria / Varejo / Saúde','Estabilidade, suporte, SLA, automação','Operação diária — precisa de parceiro que execute'],
+        ['CEO / Diretor Geral','PME em crescimento','ROI claro, parceiro estratégico, não fornecedor','Transformação digital sem complexidade'],
+      ].map(([cargo,empresa,desejo,dor])=>`
+      <div style="background:var(--bg-card2);border-radius:10px;padding:18px;border:1px solid var(--border)">
+        <div style="font-size:28px;margin-bottom:10px">👤</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:4px">${cargo}</div>
+        <div style="font-size:12px;color:var(--cyan);margin-bottom:12px">${empresa}</div>
+        <div style="font-size:12px;color:var(--gray-300);margin-bottom:6px"><strong>Deseja:</strong> ${desejo}</div>
+        <div style="font-size:12px;color:var(--gray-400)"><strong>Dor:</strong> ${dor}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  `;
+}
+</script>
+
+<script id="s-gestao">
+// ── GESTÃO COMERCIAL ──
+function buildGestao() {
+  document.getElementById('content-gestao').innerHTML = `
+  <!-- FLUXO COMERCIAL -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Fluxo Comercial B2B</div>
+    <div style="overflow-x:auto;padding-bottom:8px">
+      <div style="display:flex;align-items:flex-start;gap:0;min-width:800px">
+        ${[
+          {ic:'🎯', t:'Geração de Demanda', desc:'Eventos, LinkedIn, Prospecção Ativa, Indicações'},
+          {ic:'🔍', t:'Qualificação', desc:'ICP Check · Budget · Autoridade · Necessidade · Timing'},
+          {ic:'📋', t:'Diagnóstico', desc:'Reunião consultiva · Mapeamento de ambiente · Dores'},
+          {ic:'📝', t:'Proposta', desc:'Curadoria técnica · Proposta consultiva personalizada'},
+          {ic:'🤝', t:'Negociação', desc:'Ajustes, aprovações, jurídico, financeiro'},
+          {ic:'✅', t:'Fechamento', desc:'Assinatura · Kickoff · Onboarding do cliente'},
+          {ic:'📈', t:'Expansão', desc:'Cross-sell eixos · Upsell recorrência · NPS · Indicações'},
+        ].map((s,i,arr)=>`
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center">
+          <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:14px 10px;text-align:center;width:100%">
+            <div style="font-size:24px;margin-bottom:6px">${s.ic}</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px">${s.t}</div>
+            <div style="font-size:10px;color:var(--gray-400);line-height:1.4">${s.desc}</div>
+          </div>
+          ${i<arr.length-1?`<div style="display:flex;align-items:center;width:100%">
+            <div style="flex:1;height:2px;background:var(--grad-brand)"></div>
+            <div style="color:var(--cyan);font-size:14px">›</div>
+          </div>`:''}
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <!-- NICHOS -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Detalhamento por Nicho de Atuação</div>
+    <div class="grid-3">
+      ${[
+        {nicho:'Indústria & Manufatura', eixo:'Infraestrutura + Serviços', dor:'OT/IT convergência, uptime, automação', oport:'Alta', cor:'#10b981'},
+        {nicho:'Saúde & Clínicas', eixo:'Cibersegurança + Infraestrutura', dor:'Compliance LGPD, dados sensíveis, disponibilidade', oport:'Alta', cor:'#ef4444'},
+        {nicho:'Educação', eixo:'Colaboração + Conectividade', dor:'Experiência híbrida, LMS, custo operacional', oport:'Média', cor:'#f59e0b'},
+        {nicho:'Varejo', eixo:'Infraestrutura + Conectividade', dor:'Redes de loja, PDV, integração ERP', oport:'Média', cor:'#3b82f6'},
+        {nicho:'Financeiro / Fintechs', eixo:'Cibersegurança + Serviços', dor:'Regulação, fraude, BACEN/LGPD', oport:'Alta', cor:'#09a8ee'},
+        {nicho:'PME em Crescimento', eixo:'Todos os eixos', dor:'Falta de TI interna, custo de especialista', oport:'Alta', cor:'#a855f7'},
+      ].map(({nicho,eixo,dor,oport,cor})=>`
+      <div style="background:var(--bg-card2);border-radius:10px;padding:16px;border-left:3px solid ${cor}">
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px">${nicho}</div>
+        <div style="font-size:11px;color:var(--cyan);margin-bottom:8px">${eixo}</div>
+        <div style="font-size:12px;color:var(--gray-300);margin-bottom:8px">💡 ${dor}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:11px;color:var(--gray-400)">Oportunidade:</span>
+          <span class="badge ${oport==='Alta'?'badge-green':'badge-yellow'}">${oport}</span>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- MODELO DE RECORRÊNCIA -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Modelo MSP / Recorrência</div>
+      ${[
+        ['Monitoramento','24/7 de ambientes críticos — infra, segurança, redes'],
+        ['Gestão de Ativos','Inventário, licenciamento, renovações automáticas'],
+        ['Suporte Técnico','SLA definido, chamados, atendimento especializado'],
+        ['Relatórios Executivos','MBR/QBR com KPIs e roadmap de melhorias'],
+        ['vCISO / vCTO','Chief Technology/Security Officer virtual — estratégia contínua'],
+      ].map(([t,d])=>`
+      <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border2)">
+        <span style="color:var(--cyan);font-size:16px">▸</span>
+        <div><div style="font-size:13px;font-weight:600">${t}</div><div style="font-size:12px;color:var(--gray-400);margin-top:2px">${d}</div></div>
+      </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="card-title">KPIs Comerciais Chave</div>
+      ${[
+        ['MRR / ARR','Receita mensal/anual recorrente','var(--cyan)'],
+        ['CAC','Custo de aquisição de cliente','#f59e0b'],
+        ['LTV','Valor total do cliente ao longo do tempo','#10b981'],
+        ['Ticket Médio','Valor médio por proposta fechada','#a855f7'],
+        ['Taxa de Fechamento','% leads → clientes','#3b82f6'],
+        ['Payback','Meses para recuperar o CAC','var(--cyan)'],
+      ].map(([m,d,c])=>`
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border2)">
+        <div style="width:8px;height:8px;border-radius:50%;background:${c};flex-shrink:0"></div>
+        <div><div style="font-size:13px;font-weight:600">${m}</div><div style="font-size:11px;color:var(--gray-400);margin-top:1px">${d}</div></div>
+      </div>`).join('')}
+    </div>
+  </div>
+  `;
+}
+</script>
+
+<script id="s-downloads">
+// ── DOWNLOADS ──
+function buildDownloads() {
+  document.getElementById('content-downloads').innerHTML = `
+  <div class="card" style="margin-bottom:24px;text-align:center;background:linear-gradient(135deg,rgba(9,29,176,0.3),rgba(9,168,238,0.1));border-color:rgba(9,168,238,0.3)">
+    <div style="font-size:32px;margin-bottom:12px">🔗</div>
+    <div style="font-size:18px;font-weight:700;margin-bottom:8px">Repositório Oficial de Identidade Visual</div>
+    <p style="color:var(--gray-400);font-size:13px;margin-bottom:20px">Acesse todos os assets oficiais da marca XPon — logos, paletas, guias e materiais</p>
+    <a href="https://www.xpon.com.br/xpon-identidade-visual" target="_blank" class="btn btn-primary" style="font-size:15px;padding:12px 28px">
+      ↗ xpon.com.br/xpon-identidade-visual
+    </a>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Logos para Download</div>
+    <div class="grid-3">
+      ${[
+        ['Logo Principal — Azul','SVG vetorial · fundo claro','01','#f5f5f5','color'],
+        ['Logo Branco','SVG vetorial · fundo escuro','03','linear-gradient(135deg,#091db0,#070d2a)','white'],
+        ['Logo Gradiente','SVG vetorial · variação','02','linear-gradient(135deg,#09a8ee,#1b21a1)','white'],
+      ].map(([nome,desc,num,bg,v])=>`
+      <div class="card" style="text-align:center;background:var(--bg-card2)">
+        <div style="background:${bg};border-radius:8px;padding:16px;margin-bottom:12px;min-height:80px;display:flex;align-items:center;justify-content:center">
+          <span style="font-size:28px;font-weight:700;color:${v==='white'?'#fff':'#091db0'};font-family:monospace">XP<span style="background:${v==='white'?'linear-gradient(135deg,#09a8ee,#1b21a1)':'var(--grad-brand)'};-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">ON</span></span>
+        </div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">${nome}</div>
+        <div style="font-size:11px;color:var(--gray-400);margin-bottom:12px">${desc}</div>
+        <button class="btn btn-outline btn-sm" style="width:100%" onclick="downloadLogo('${num}')">↓ Baixar SVG</button>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Documentos Estratégicos</div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      ${[
+        ['📋','Planejamento Estratégico de Eventos e Webinars 2026','PDF · Calendário completo com 16 eventos','planejamento-eventos-2026'],
+        ['💰','Planejamento Orçamentário de Marketing 2026','PDF · Budget mídia paga e ações de marketing','planejamento-orcamentario-2026'],
+        ['🏢','Gestão Comercial B2B — Fluxograma','PDF · Fluxo comercial e modelo de recorrência','gestao-comercial-b2b'],
+        ['🎯','Plano Estratégico Master — Colaboração v2.0','PDF · Personas, produtos, estratégia por eixo','plano-estrategico-colaboracao'],
+        ['📊','Manual Executivo Estratégico XPON','MD · Visão executiva completa da empresa','manual-executivo'],
+        ['📣','Manual de Social Media XPON','MD · Diretrizes de conteúdo e editorial','manual-social-media'],
+      ].map(([ic,nome,desc,id])=>`
+      <div style="display:flex;align-items:center;gap:16px;padding:14px;border-radius:8px;background:var(--bg-card2);border:1px solid var(--border);margin-bottom:8px">
+        <span style="font-size:24px">${ic}</span>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:600">${nome}</div>
+          <div style="font-size:12px;color:var(--gray-400);margin-top:2px">${desc}</div>
+        </div>
+        <span class="badge badge-gray">Interno</span>
+      </div>`).join('')}
+    </div>
+  </div>
+  `;
+}
+</script>
+
+</body>
+</html>
